@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform 404 — The Last Train Home</title>
+<meta name="description" content="This page never arrived. It left on an earlier train. Pull the signal lever and the last train home will come for you.">
+<style>
+  :root {
+    --night: #0b0b14;
+    --panel: #14141f;
+    --lavender: #cbb3ff;
+    --violet: #8a6fd6;
+    --paper: #f3ead8;
+    --paper-dim: #cfc4ae;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--night);
+    color: var(--paper);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--lavender); }
+  a:hover { color: var(--paper); }
+  :focus-visible {
+    outline: 3px solid var(--lavender);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 64px; }
+
+  /* ---- escape route, always visible ---- */
+  .home-link {
+    display: inline-block;
+    margin: 20px 0 0;
+    padding: 10px 16px;
+    border: 2px solid var(--violet);
+    border-radius: 999px;
+    color: var(--paper);
+    text-decoration: none;
+    font-weight: 700;
+    background: var(--panel);
+  }
+  .home-link:hover { border-color: var(--lavender); }
+
+  /* ---- station sign ---- */
+  header { text-align: center; padding: 28px 0 8px; }
+  .sign {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 3px solid var(--violet);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--lavender);
+    font-family: Georgia, "Palatino Linotype", serif;
+    font-size: clamp(1.4rem, 6vw, 2rem);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+  header p { color: var(--paper-dim); margin: 12px 0 0; }
+
+  /* ---- the Station Master ---- */
+  .ghost-row {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin: 28px 0 8px;
+    flex-wrap: wrap;
+  }
+  .ghost-row svg { flex: 0 0 150px; width: 150px; height: auto; }
+  .speech {
+    flex: 1 1 260px;
+    background: var(--panel);
+    border: 2px solid var(--violet);
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-family: Georgia, "Palatino Linotype", serif;
+    font-size: 1.1rem;
+  }
+  .speech small {
+    display: block;
+    margin-top: 8px;
+    font-family: system-ui, sans-serif;
+    font-size: 0.85rem;
+    color: var(--paper-dim);
+  }
+
+  /* ---- the big 404 board ---- */
+  .board {
+    margin: 32px 0 8px;
+    padding: 28px 16px 22px;
+    background: var(--panel);
+    border: 3px solid var(--violet);
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 0 42px rgba(138, 111, 214, 0.25);
+  }
+  .board .digits {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-family: Georgia, "Palatino Linotype", serif;
+    font-size: clamp(4.5rem, 24vw, 8rem);
+    line-height: 1;
+    color: var(--lavender);
+    text-shadow: 0 0 24px rgba(203, 179, 255, 0.55);
+  }
+  .board .digits span {
+    border: 2px solid var(--violet);
+    border-radius: 10px;
+    padding: 4px 14px 10px;
+    background: var(--night);
+  }
+  .board .board-label {
+    margin: 14px 0 0;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--paper-dim);
+  }
+  .explain { font-size: 1.15rem; text-align: center; margin: 20px 0 4px; }
+  .hindi {
+    text-align: center;
+    color: var(--lavender);
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+    margin: 6px 0 0;
+  }
+
+  /* ---- timetable ---- */
+  h2 {
+    font-family: Georgia, "Palatino Linotype", serif;
+    color: var(--lavender);
+    font-size: 1.5rem;
+    margin: 44px 0 6px;
+  }
+  .section-note { color: var(--paper-dim); margin: 0 0 14px; }
+  .table-wrap { overflow-x: auto; border: 2px solid var(--violet); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); min-width: 340px; }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px dashed #3a3454; }
+  tr:last-child th, tr:last-child td { border-bottom: none; }
+  th { color: var(--paper-dim); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  .platform {
+    display: inline-block;
+    min-width: 92px;
+    text-align: center;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--violet);
+    color: var(--night);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .last-train td { background: rgba(203, 179, 255, 0.12); font-weight: 700; }
+  .status-on { color: var(--lavender); }
+
+  /* ---- signal lever ---- */
+  .lever-area {
+    margin-top: 16px;
+    padding: 24px 20px;
+    background: var(--panel);
+    border: 2px solid var(--violet);
+    border-radius: 12px;
+    text-align: center;
+  }
+  #signal-status { font-weight: 700; color: var(--lavender); margin: 0 0 18px; }
+  .lever {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px 12px 4px;
+    color: var(--paper);
+    font: inherit;
+  }
+  .lever .slot {
+    display: block;
+    width: 10px;
+    height: 110px;
+    margin: 0 auto;
+    border-radius: 5px;
+    background: #2a2540;
+    border: 2px solid var(--violet);
+    position: relative;
+  }
+  .lever .knob {
+    position: absolute;
+    left: 50%;
+    top: 6px;
+    transform: translate(-50%, 0);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--lavender);
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 18px rgba(203, 179, 255, 0.6);
+    transition: top 0.5s ease, background 0.5s ease;
+  }
+  .lever.pulled .knob { top: 58px; background: var(--violet); }
+  .lever-label {
+    display: block;
+    margin-top: 14px;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .lever-hint { color: var(--paper-dim); font-size: 0.9rem; margin: 6px 0 0; }
+
+  /* ---- track and train ---- */
+  .track-wrap { margin-top: 26px; overflow: hidden; border-radius: 12px; }
+  .track {
+    height: 14px;
+    background:
+      repeating-linear-gradient(90deg, var(--violet) 0 8px, transparent 8px 30px) bottom / 100% 6px no-repeat,
+      linear-gradient(var(--violet), var(--violet)) center / 100% 2px no-repeat;
+    background-color: var(--panel);
+  }
+  .train {
+    transform: translateX(105%);
+    transition: transform 3.2s cubic-bezier(0.25, 0.6, 0.3, 1);
+    will-change: transform;
+  }
+  .train.arrived { transform: translateX(0); }
+  .train svg { display: block; width: 100%; height: auto; }
+
+  /* ---- ticket stub ---- */
+  .ticket {
+    margin-top: 20px;
+    padding: 20px;
+    border: 2px dashed var(--lavender);
+    border-radius: 12px;
+    background: #1c1830;
+    text-align: left;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+  .ticket.revealed { opacity: 1; }
+  .ticket .ticket-head {
+    font-size: 0.8rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--paper-dim);
+  }
+  .ticket p { font-family: Georgia, serif; font-size: 1.2rem; margin: 10px 0 14px; }
+  .ticket a {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--lavender);
+    color: var(--night);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .ticket a:hover { background: var(--paper); }
+
+  /* ---- story / lost & found ---- */
+  .plain-section p { margin: 8px 0; }
+  .plain-section ul { margin: 8px 0; padding-left: 22px; }
+  .plain-section li { margin: 4px 0; }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 18px;
+    border-top: 1px solid #3a3454;
+    color: var(--paper-dim);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  @media (max-width: 480px) {
+    .ghost-row { justify-content: center; text-align: center; }
+    .board .digits span { padding: 2px 8px 6px; }
+    th, td { padding: 10px 8px; font-size: 0.95rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="home-link" href="/platform-404/">&larr; Back to Home</a>
+
+  <header>
+    <div class="sign">Platform 404</div>
+    <p>The Lost Wing &middot; Haunted — but kindly. No jump scares, we promise.</p>
+  </header>
+
+  <div class="ghost-row">
+    <svg viewBox="0 0 200 220" role="img" aria-label="The Station Master, a gentle ghost in a lavender uniform, holding a lantern">
+      <circle cx="152" cy="150" r="30" fill="#f3ead8" opacity="0.10"></circle>
+      <path d="M100 34 C62 34 46 74 46 122 L46 184 Q56 174 66 184 Q76 174 86 184 Q96 174 106 184 Q116 174 126 184 Q136 174 146 184 Q156 174 166 184 L166 122 C166 74 138 34 100 34 Z" fill="#cbb3ff"></path>
+      <ellipse cx="100" cy="50" rx="44" ry="18" fill="#8a6fd6"></ellipse>
+      <rect x="56" y="54" width="88" height="9" rx="4" fill="#8a6fd6"></rect>
+      <circle cx="100" cy="48" r="6" fill="#f3ead8"></circle>
+      <circle cx="82" cy="98" r="7" fill="#0b0b14"></circle>
+      <circle cx="118" cy="98" r="7" fill="#0b0b14"></circle>
+      <path d="M88 120 Q100 130 112 120" stroke="#0b0b14" stroke-width="4" fill="none" stroke-linecap="round"></path>
+      <circle cx="100" cy="146" r="4" fill="#8a6fd6"></circle>
+      <circle cx="100" cy="166" r="4" fill="#8a6fd6"></circle>
+      <g>
+        <rect x="146" y="140" width="18" height="24" rx="4" fill="none" stroke="#f3ead8" stroke-width="2"></rect>
+        <path d="M149 140 Q155 130 161 140" fill="none" stroke="#f3ead8" stroke-width="2"></path>
+        <circle cx="155" cy="152" r="5" fill="#f3ead8"></circle>
+      </g>
+    </svg>
+    <p class="speech">
+      &ldquo;Ah — a traveller. Don&rsquo;t worry. This platform only serves trains that have already left. Yours hasn&rsquo;t. Sit a while.&rdquo;
+      <small>— The Station Master, on duty since forever</small>
+    </p>
+  </div>
+
+  <main>
+    <div class="board" role="img" aria-label="Platform number board showing 404">
+      <div class="digits" aria-hidden="true"><span>4</span><span>0</span><span>4</span></div>
+      <p class="board-label">Platform 404 &middot; No train due</p>
+    </div>
+
+    <p class="explain">
+      The page you were looking for never arrived.
+      It left on an earlier train — or it was never on the timetable at all.
+      Nothing is broken on your side. You are simply standing on the wrong platform.
+    </p>
+    <p class="hindi">Ghar ki train kabhi nahi chhootti — you never miss the train home.</p>
+
+    <h2 id="timetable">Departure board</h2>
+    <p class="section-note">Every train on this board is real. The last one leaves when you&rsquo;re ready.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Destination</th><th scope="col">Platform</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="/platform-404/">Home</a></td>
+            <td><span class="platform">Platform 1</span></td>
+            <td class="status-on">On time</td>
+          </tr>
+          <tr>
+            <td><a href="#our-story">The Story</a></td>
+            <td><span class="platform">Platform 2</span></td>
+            <td class="status-on">Always open</td>
+          </tr>
+          <tr>
+            <td><a href="#lost-and-found">The Lost &amp; Found</a></td>
+            <td><span class="platform">Platform 3</span></td>
+            <td class="status-on">Waiting for you</td>
+          </tr>
+          <tr class="last-train">
+            <td><a href="/platform-404/">HOME — the last train</a></td>
+            <td><span class="platform">Platform 404</span></td>
+            <td class="status-on">Departs when you&rsquo;re ready</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Call the last train</h2>
+    <p class="section-note">One lever. One train. The Station Master keeps it polished for nights like this.</p>
+    <div class="lever-area">
+      <p id="signal-status">Signal: RED — no train due.</p>
+      <button id="lever" class="lever" type="button" aria-pressed="false" aria-describedby="signal-status">
+        <span class="slot" aria-hidden="true"><span class="knob"></span></span>
+        <span class="lever-label">Pull the signal lever</span>
+      </button>
+      <p class="lever-hint">Tab to the lever, then press Enter or Space. It only needs one pull.</p>
+      <div class="track-wrap" aria-hidden="true">
+        <div class="train" id="train">
+          <svg viewBox="0 0 420 96">
+            <rect x="8" y="26" width="118" height="48" rx="8" fill="#8a6fd6"></rect>
+            <rect x="20" y="36" width="20" height="18" rx="3" fill="#f3ead8"></rect>
+            <rect x="48" y="36" width="20" height="18" rx="3" fill="#f3ead8"></rect>
+            <rect x="76" y="36" width="20" height="18" rx="3" fill="#f3ead8"></rect>
+            <rect x="140" y="26" width="118" height="48" rx="8" fill="#8a6fd6"></rect>
+            <rect x="152" y="36" width="20" height="18" rx="3" fill="#f3ead8"></rect>
+            <rect x="180" y="36" width="20" height="18" rx="3" fill="#f3ead8"></rect>
+            <rect x="208" y="36" width="20" height="18" rx="3" fill="#f3ead8"></rect>
+            <rect x="272" y="18" width="128" height="56" rx="8" fill="#cbb3ff"></rect>
+            <rect x="284" y="28" width="26" height="20" rx="3" fill="#0b0b14"></rect>
+            <rect x="318" y="28" width="26" height="20" rx="3" fill="#f3ead8"></rect>
+            <rect x="352" y="28" width="26" height="20" rx="3" fill="#f3ead8"></rect>
+            <rect x="288" y="4" width="10" height="16" fill="#cbb3ff"></rect>
+            <circle cx="394" cy="52" r="8" fill="#f3ead8"></circle>
+            <circle cx="40" cy="80" r="9" fill="#f3ead8"></circle>
+            <circle cx="100" cy="80" r="9" fill="#f3ead8"></circle>
+            <circle cx="176" cy="80" r="9" fill="#f3ead8"></circle>
+            <circle cx="232" cy="80" r="9" fill="#f3ead8"></circle>
+            <circle cx="310" cy="80" r="9" fill="#f3ead8"></circle>
+            <circle cx="368" cy="80" r="9" fill="#f3ead8"></circle>
+          </svg>
+        </div>
+        <div class="track"></div>
+      </div>
+      <div class="ticket" id="ticket" hidden>
+        <span class="ticket-head">Ticket stub &middot; Platform 404 &rarr; Home &middot; One way &middot; No expiry</span>
+        <p>&ldquo;You were never lost — only early. The last train always comes home.&rdquo;</p>
+        <a href="/platform-404/">Board the last train &rarr;</a>
+      </div>
+    </div>
+
+    <section class="plain-section" id="our-story" aria-labelledby="story-heading">
+      <h2 id="story-heading">Our story</h2>
+      <p>
+        Platform 404 is the station that only appears when a traveller takes a wrong turn.
+        The trains here don&rsquo;t run on time — they run on patience.
+        The Station Master has waited a hundred years for every single one of them,
+        and not one has ever failed to arrive.
+      </p>
+      <p>
+        This page is a 404 error, dressed as the platform itself: a missing page
+        becomes a place, and the way out becomes the last train home.
+      </p>
+    </section>
+
+    <section class="plain-section" id="lost-and-found" aria-labelledby="lost-heading">
+      <h2 id="lost-heading">The Lost &amp; Found</h2>
+      <p>Left behind on Platform 404, waiting at the desk:</p>
+      <ul>
+        <li>One left glove, slightly haunted</li>
+        <li>One umbrella, never once opened in the rain</li>
+        <li>Three good ideas, labelled &ldquo;for later&rdquo;</li>
+        <li>Your page — it was here all along, just on the wrong platform</li>
+      </ul>
+      <p>Ask the Station Master. He keeps everything, and he forgets nothing.</p>
+    </section>
+  </main>
+
+  <footer>
+    Built for the 404 Hackathon (hax.baby) &middot; World: Haunted — The Lost Wing &middot; Built with help from Muse &middot; No trackers.
+  </footer>
+</div>
+
+<script>
+(function () {
+  var lever = document.getElementById('lever');
+  var train = document.getElementById('train');
+  var ticket = document.getElementById('ticket');
+  var status = document.getElementById('signal-status');
+  var label = lever.querySelector('.lever-label');
+  var pulled = false;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function showTicket() {
+    ticket.hidden = false;
+    ticket.classList.add('revealed');
+  }
+
+  lever.addEventListener('click', function () {
+    if (pulled) return;
+    pulled = true;
+    lever.setAttribute('aria-pressed', 'true');
+    lever.classList.add('pulled');
+    label.textContent = 'Signal pulled — the last train is coming';
+    status.textContent = 'Signal: GREEN — the last train is approaching Platform 404.';
+    train.classList.add('arrived');
+    if (reduced) {
+      showTicket();
+    } else {
+      window.setTimeout(showTicket, 2600);
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform 404 — Station Concourse</title>
+<meta name="description" content="Platform 404 is a 404 Hackathon entry: a haunted midnight railway platform where every lost page is a missed train, and the last train always comes home.">
+<style>
+  :root {
+    --night: #0b0b14;
+    --panel: #14141f;
+    --lavender: #cbb3ff;
+    --violet: #8a6fd6;
+    --paper: #f3ead8;
+    --paper-dim: #cfc4ae;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--night);
+    color: var(--paper);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--lavender); }
+  a:hover { color: var(--paper); }
+  :focus-visible {
+    outline: 3px solid var(--lavender);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 20px 64px; }
+  header { text-align: center; padding: 48px 0 8px; }
+  .sign {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 3px solid var(--violet);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--lavender);
+    font-family: Georgia, "Palatino Linotype", serif;
+    font-size: clamp(1.4rem, 6vw, 2rem);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+  header p { color: var(--paper-dim); margin: 12px 0 0; }
+  h1 {
+    font-family: Georgia, "Palatino Linotype", serif;
+    color: var(--lavender);
+    font-size: 1.6rem;
+    margin: 36px 0 8px;
+  }
+  .hindi {
+    color: var(--lavender);
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+    margin: 18px 0 0;
+  }
+  nav ul { list-style: none; margin: 20px 0 0; padding: 0; }
+  nav li { margin: 10px 0; }
+  nav a {
+    display: block;
+    padding: 14px 18px;
+    border: 2px solid var(--violet);
+    border-radius: 12px;
+    background: var(--panel);
+    color: var(--paper);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  nav a:hover { border-color: var(--lavender); }
+  nav a span { display: block; font-weight: 400; font-size: 0.9rem; color: var(--paper-dim); }
+  footer {
+    margin-top: 48px;
+    padding-top: 18px;
+    border-top: 1px solid #3a3454;
+    color: var(--paper-dim);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="sign">Platform 404</div>
+    <p>Station Concourse &middot; The Lost Wing &middot; All trains welcome</p>
+  </header>
+
+  <main>
+    <h1>Welcome to Platform 404</h1>
+    <p>
+      This is our entry for the 404 Hackathon (hax.baby): a haunted midnight railway
+      platform where every lost page is a missed train — and the last train always
+      comes home. The Station Master, a gentle ghost in a lavender uniform, keeps
+      the platform lit for travellers who take a wrong turn.
+    </p>
+    <p>
+      The real experience lives on the 404 page itself. Every wrong address on this
+      site leads there, with a real HTTP 404 status.
+    </p>
+    <p class="hindi">Ghar ki train kabhi nahi chhootti — you never miss the train home.</p>
+
+    <nav aria-label="Station concourse">
+      <ul>
+        <li><a href="404.html">Visit Platform 404 <span>The full 404 experience — the board, the timetable, the signal lever.</span></a></li>
+        <li><a href="404.html#timetable">The departure board <span>Home, The Story, The Lost &amp; Found — and the last train.</span></a></li>
+        <li><a href="404.html#our-story">The Story <span>Why this platform only appears when you take a wrong turn.</span></a></li>
+        <li><a href="404.html#lost-and-found">The Lost &amp; Found <span>One left glove, one umbrella, three good ideas — and your page.</span></a></li>
+        <li><a href="/platform-404/this-does-not-exist">Get lost on purpose <span>Opens a page that does not exist, so you can test the real 404.</span></a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer>
+    Built for the 404 Hackathon (hax.baby) &middot; World: Haunted — The Lost Wing &middot; Built with help from Muse &middot; No trackers.
+  </footer>
+</div>
+</body>
+</html>
