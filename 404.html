@@ -13,7 +13,7 @@
     --lavender: #cbb3ff;
     --violet: #8a6fd6;
     --paper: #f3ead8;
-    --paper-dim: #cfc4ae;
+    --paper-dim: #ddd3bf;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -104,6 +104,8 @@
     margin-top: 12px; padding: 12px 20px; min-height: 44px; font: inherit; font-weight: 700;
     background: var(--violet); color: var(--night); border: none; border-radius: 999px; cursor: pointer;
   }
+  .guestbook input::placeholder { color: #c9bda9; opacity: 1; }
+  .guest-status { font-size: 0.9rem; color: var(--paper-dim); margin: 8px 0 0; min-height: 1.2em; }
   .guestbook ul { list-style: none; margin: 16px 0 0; padding: 0; }
   .guestbook li { background: var(--panel); border: 1px solid #3a3454; border-radius: 10px; padding: 10px 14px; margin: 8px 0; }
   .guestbook li small { display: block; color: var(--paper-dim); font-size: 0.8rem; margin-top: 4px; }
@@ -284,7 +286,7 @@
   .ticket p { font-family: Georgia, serif; font-size: 1.2rem; margin: 10px 0 14px; }
   .ticket a {
     display: inline-block;
-    padding: 10px 18px;
+    padding: 12px 18px;
     border-radius: 999px;
     background: var(--lavender);
     color: var(--night);
@@ -414,7 +416,7 @@
         <span class="slot" aria-hidden="true"><span class="knob"></span></span>
         <span class="lever-label">Pull the signal lever</span>
       </button>
-      <p class="lever-hint">Tab to the lever, then press Enter or Space. It only needs one pull.</p>
+      <p class="lever-hint" id="leverHint">Tab to the lever, then press Enter or Space. It only needs one pull.</p>
       <button class="sound-toggle" id="soundBtn" type="button" aria-pressed="false">🔔 Sound: OFF — the platform is quiet</button>
       <div class="track-wrap" aria-hidden="true">
         <div class="train" id="train">
@@ -485,6 +487,7 @@
           <input id="guestNote" type="text" maxlength="140" autocomplete="off" placeholder="e.g. Came for a page, stayed for the ghost.">
           <button type="submit">Leave a note</button>
         </form>
+        <p class="guest-status" id="guestStatus" role="status" aria-live="polite"></p>
         <ul id="guestList"></ul>
       </div>
     </section>
@@ -606,7 +609,12 @@
     guestForm.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var note = document.getElementById('guestNote').value.trim();
-      if (!note) return;
+      var statusEl = document.getElementById('guestStatus');
+      if (!note) {
+        if (statusEl) statusEl.textContent = 'Write something first — an empty note can’t be left.';
+        document.getElementById('guestNote').focus();
+        return;
+      }
       var name = document.getElementById('guestName').value.trim() || 'A lost traveller';
       guests.unshift({
         name: name,
@@ -617,6 +625,8 @@
       renderGuests(guests);
       document.getElementById('guestNote').value = '';
       document.getElementById('guestName').value = '';
+      var statusEl2 = document.getElementById('guestStatus');
+      if (statusEl2) statusEl2.textContent = 'Note left — thank you, traveller. It stays in your browser only.';
     });
   }
 
@@ -624,6 +634,9 @@
     ticket.hidden = false;
     ticket.classList.add('revealed');
     whistle();
+    if (ticket.scrollIntoView) {
+      ticket.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+    }
   }
 
   lever.addEventListener('click', function () {
@@ -631,6 +644,9 @@
     pulled = true;
     lever.setAttribute('aria-pressed', 'true');
     lever.classList.add('pulled');
+    lever.disabled = true;
+    var hint = document.getElementById('leverHint');
+    if (hint) hint.textContent = 'The train has arrived — all aboard.';
     label.textContent = 'Signal pulled — the last train is coming';
     status.textContent = 'Signal: GREEN — the last train is approaching Platform 404.';
     train.classList.add('arrived');
