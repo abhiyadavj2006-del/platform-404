@@ -500,7 +500,7 @@
         <li><b lang="es">Español</b> — <span lang="es">Esta página nunca llegó. Tira de la palanca y el último tren a casa vendrá por ti.</span></li>
         <li><b lang="fr">Français</b> — <span lang="fr">Cette page n'est jamais arrivée. Tirez le levier et le dernier train pour la maison viendra vous chercher.</span></li>
       </ul>
-      <p class="offline-note">Offline note: this page needs no network once it has loaded — no web fonts, no images, no trackers. The train runs on local rails.</p>
+      <p class="offline-note">Offline note: this page needs no network once it has loaded — no web fonts, no external images, no trackers. The train runs on local rails.</p>
     </section>
   </main>
 
@@ -633,9 +633,11 @@
   function showTicket() {
     ticket.hidden = false;
     ticket.classList.add('revealed');
+    status.textContent = 'Signal: GREEN — the last train has arrived at Platform 404.';
+    label.textContent = 'Signal pulled — the last train has arrived';
     whistle();
     if (ticket.scrollIntoView) {
-      ticket.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+      ticket.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
     }
   }
 
