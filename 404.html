@@ -72,6 +72,43 @@
     flex-wrap: wrap;
   }
   .ghost-row svg { flex: 0 0 150px; width: 150px; height: auto; }
+  .ghost-btn {
+    flex: 0 0 150px; width: 150px; padding: 0; background: none; border: none;
+    cursor: pointer; border-radius: 12px;
+  }
+  .ghost-btn svg { width: 100%; height: auto; }
+  .ghost-hint { color: var(--paper-dim); font-size: 0.9rem; margin: 6px 0 0; text-align: center; }
+  .secret {
+    background: var(--panel); border: 2px dashed var(--lavender); border-radius: 12px;
+    padding: 14px 16px; margin: 14px 0 0;
+  }
+  .wayback { color: var(--paper-dim); font-size: 0.92rem; margin: 10px 0 0; }
+  .wayback code {
+    font-family: "Courier New", Courier, monospace; color: var(--phosphor, var(--lavender));
+    background: var(--panel); padding: 2px 7px; border-radius: 4px; overflow-wrap: anywhere;
+  }
+  .sound-toggle {
+    display: inline-block; margin-top: 14px; padding: 12px 18px; min-height: 44px;
+    border: 2px solid var(--violet); border-radius: 999px; background: var(--panel);
+    color: var(--paper); font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .sound-toggle[aria-pressed="true"] { border-color: var(--lavender); color: var(--lavender); }
+  .guestbook { margin-top: 18px; }
+  .guestbook h3 { font-family: Georgia, "Palatino Linotype", serif; color: var(--lavender); font-size: 1.15rem; margin: 0 0 6px; }
+  .guestbook label { display: block; font-size: 0.9rem; color: var(--paper-dim); margin: 10px 0 4px; }
+  .guestbook input {
+    width: 100%; padding: 12px; min-height: 44px; font: inherit; color: var(--paper);
+    background: var(--panel); border: 2px solid var(--violet); border-radius: 8px;
+  }
+  .guestbook button {
+    margin-top: 12px; padding: 12px 20px; min-height: 44px; font: inherit; font-weight: 700;
+    background: var(--violet); color: var(--night); border: none; border-radius: 999px; cursor: pointer;
+  }
+  .guestbook ul { list-style: none; margin: 16px 0 0; padding: 0; }
+  .guestbook li { background: var(--panel); border: 1px solid #3a3454; border-radius: 10px; padding: 10px 14px; margin: 8px 0; }
+  .guestbook li small { display: block; color: var(--paper-dim); font-size: 0.8rem; margin-top: 4px; }
+  .langs li { margin: 8px 0; }
+  .offline-note { color: var(--paper-dim); font-size: 0.9rem; margin: 18px 0 0; }
   .speech {
     flex: 1 1 260px;
     background: var(--panel);
@@ -296,6 +333,7 @@
   </header>
 
   <div class="ghost-row">
+    <button class="ghost-btn" id="ghostBtn" type="button" aria-label="The Station Master. Tap three times for a secret.">
     <svg viewBox="0 0 200 220" role="img" aria-label="The Station Master, a gentle ghost in a lavender uniform, holding a lantern">
       <circle cx="152" cy="150" r="30" fill="#f3ead8" opacity="0.10"></circle>
       <path d="M100 34 C62 34 46 74 46 122 L46 184 Q56 174 66 184 Q76 174 86 184 Q96 174 106 184 Q116 174 126 184 Q136 174 146 184 Q156 174 166 184 L166 122 C166 74 138 34 100 34 Z" fill="#cbb3ff"></path>
@@ -313,11 +351,14 @@
         <circle cx="155" cy="152" r="5" fill="#f3ead8"></circle>
       </g>
     </svg>
+    </button>
     <p class="speech">
       &ldquo;Ah — a traveller. Don&rsquo;t worry. This platform only serves trains that have already left. Yours hasn&rsquo;t. Sit a while.&rdquo;
       <small>— The Station Master, on duty since forever</small>
     </p>
   </div>
+  <p class="ghost-hint">Psst — the Station Master keeps a secret. Tap him three times.</p>
+  <p class="secret" id="ghostSecret" hidden><b>The Station Master&rsquo;s secret:</b> every lost page on this site arrives here eventually — even this one. The 404 <i>is</i> the destination. Mind the gap, and welcome home.</p>
 
   <main>
     <div class="board" role="img" aria-label="Platform number board showing 404">
@@ -330,6 +371,7 @@
       It left on an earlier train — or it was never on the timetable at all.
       Nothing is broken on your side. You are simply standing on the wrong platform.
     </p>
+    <p class="wayback" id="wayback">You were looking for: <code id="wayback-path"></code><span id="wayback-from"></span></p>
     <p class="hindi">Ghar ki train kabhi nahi chhootti — you never miss the train home.</p>
 
     <h2 id="timetable">Departure board</h2>
@@ -373,6 +415,7 @@
         <span class="lever-label">Pull the signal lever</span>
       </button>
       <p class="lever-hint">Tab to the lever, then press Enter or Space. It only needs one pull.</p>
+      <button class="sound-toggle" id="soundBtn" type="button" aria-pressed="false">🔔 Sound: OFF — the platform is quiet</button>
       <div class="track-wrap" aria-hidden="true">
         <div class="train" id="train">
           <svg viewBox="0 0 420 96">
@@ -431,6 +474,30 @@
         <li>Your page — it was here all along, just on the wrong platform</li>
       </ul>
       <p>Ask the Station Master. He keeps everything, and he forgets nothing.</p>
+
+      <div class="guestbook">
+        <h3>Guestbook of the lost</h3>
+        <p>Sign the book before your train comes. Notes stay in your own browser only — the station keeps no copy.</p>
+        <form id="guestForm">
+          <label for="guestName">Your name (optional)</label>
+          <input id="guestName" type="text" maxlength="40" autocomplete="off" placeholder="A lost traveller">
+          <label for="guestNote">Your note</label>
+          <input id="guestNote" type="text" maxlength="140" autocomplete="off" placeholder="e.g. Came for a page, stayed for the ghost.">
+          <button type="submit">Leave a note</button>
+        </form>
+        <ul id="guestList"></ul>
+      </div>
+    </section>
+
+    <section class="plain-section" id="three-languages" aria-labelledby="langs-heading">
+      <h2 id="langs-heading">Lost in three languages</h2>
+      <p>The same lost message, for travellers from farther away:</p>
+      <ul class="langs">
+        <li><b lang="hi">हिंदी</b> — <span lang="hi">यह पेज कभी नहीं आया। सिग्नल लीवर खींचिए, और घर की आखिरी ट्रेन आ जाएगी।</span></li>
+        <li><b lang="es">Español</b> — <span lang="es">Esta página nunca llegó. Tira de la palanca y el último tren a casa vendrá por ti.</span></li>
+        <li><b lang="fr">Français</b> — <span lang="fr">Cette page n'est jamais arrivée. Tirez le levier et le dernier train pour la maison viendra vous chercher.</span></li>
+      </ul>
+      <p class="offline-note">Offline note: this page needs no network once it has loaded — no web fonts, no images, no trackers. The train runs on local rails.</p>
     </section>
   </main>
 
@@ -449,9 +516,114 @@
   var pulled = false;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---- side quest: it knows the way back ---- */
+  var pathEl = document.getElementById('wayback-path');
+  if (pathEl) pathEl.textContent = window.location.pathname || '/';
+  var fromEl = document.getElementById('wayback-from');
+  if (fromEl) {
+    var ref = document.referrer;
+    if (ref) {
+      try { fromEl.textContent = ' · You came from: ' + new URL(ref).host; }
+      catch (e) { fromEl.textContent = ' · You came from another page.'; }
+    } else {
+      fromEl.textContent = ' · You arrived here directly — no trail behind you.';
+    }
+  }
+
+  /* ---- side quest: a secret for the curious (tap the ghost 3×) ---- */
+  var ghostBtn = document.getElementById('ghostBtn');
+  var ghostSecret = document.getElementById('ghostSecret');
+  var taps = 0;
+  if (ghostBtn && ghostSecret) {
+    ghostBtn.addEventListener('click', function () {
+      taps++;
+      if (taps >= 3) ghostSecret.hidden = false;
+    });
+  }
+
+  /* ---- side quest: sound with a mute — starts silent ---- */
+  var soundOn = false;
+  var audioCtx = null;
+  var soundBtn = document.getElementById('soundBtn');
+  function whistle() {
+    if (!soundOn) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var t = audioCtx.currentTime;
+      [660, 520].forEach(function (freq, i) {
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'sine'; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, t + i * 0.35);
+        g.gain.exponentialRampToValueAtTime(0.08, t + i * 0.35 + 0.1);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.35 + 0.9);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(t + i * 0.35); o.stop(t + i * 0.35 + 1);
+      });
+    } catch (e) { /* no audio — the platform stays quiet */ }
+  }
+  if (soundBtn) {
+    soundBtn.addEventListener('click', function () {
+      soundOn = !soundOn;
+      soundBtn.setAttribute('aria-pressed', String(soundOn));
+      soundBtn.textContent = soundOn
+        ? '🔔 Sound: ON — the whistle will sound'
+        : '🔔 Sound: OFF — the platform is quiet';
+      if (soundOn) whistle();
+    });
+  }
+
+  /* ---- side quest: guestbook of the lost (browser-only) ---- */
+  var GUEST_KEY = 'platform404-guestbook';
+  var guestForm = document.getElementById('guestForm');
+  var guestList = document.getElementById('guestList');
+  function loadGuests() {
+    try { return JSON.parse(localStorage.getItem(GUEST_KEY) || 'null') || null; }
+    catch (e) { return null; }
+  }
+  function saveGuests(list) {
+    try { localStorage.setItem(GUEST_KEY, JSON.stringify(list)); } catch (e) { /* private mode — book stays in memory only */ }
+  }
+  function renderGuests(list) {
+    if (!guestList) return;
+    guestList.innerHTML = '';
+    list.forEach(function (g) {
+      var li = document.createElement('li');
+      li.textContent = g.note;
+      var meta = document.createElement('small');
+      meta.textContent = '— ' + g.name + ' · ' + g.when;
+      li.appendChild(meta);
+      guestList.appendChild(li);
+    });
+  }
+  var guests = loadGuests();
+  if (!guests) {
+    guests = [{ name: 'The Station Master', note: 'First entry, ever: this platform is home for the lost.', when: 'Since forever' }];
+    saveGuests(guests);
+  }
+  renderGuests(guests);
+  if (guestForm) {
+    guestForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var note = document.getElementById('guestNote').value.trim();
+      if (!note) return;
+      var name = document.getElementById('guestName').value.trim() || 'A lost traveller';
+      guests.unshift({
+        name: name,
+        note: note,
+        when: new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+      });
+      saveGuests(guests);
+      renderGuests(guests);
+      document.getElementById('guestNote').value = '';
+      document.getElementById('guestName').value = '';
+    });
+  }
+
   function showTicket() {
     ticket.hidden = false;
     ticket.classList.add('revealed');
+    whistle();
   }
 
   lever.addEventListener('click', function () {
